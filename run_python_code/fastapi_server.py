@@ -117,9 +117,7 @@ async def execute(request: CodeExecutionRequest):
     try:
         logger.info(f"Executing code (ID: {execution_id}): {request.code[:100]}...")
 
-        result = app.state.python_runner.run_python_code(
-            request.code
-        )
+        result = app.state.python_runner.run_python_code(request.code)
         logger.info(f"Execution result (ID: {execution_id}): {result}")
         return ExecutionResponse(
             success=True,
