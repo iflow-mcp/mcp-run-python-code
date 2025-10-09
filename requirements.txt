@@ -2,4 +2,4 @@ mcp
 requests
 loguru
 fastapi
-uvicorn[standard]
+uvicorn

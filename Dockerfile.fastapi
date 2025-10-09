@@ -20,13 +20,13 @@ RUN groupadd -r appuser && useradd -r -g appuser appuser
 COPY requirements.txt .
 
 # Install Python dependencies including build dependencies
-RUN pip3 install --user -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
-RUN pip3 install pandas scipy openpyxl -i https://pypi.tuna.tsinghua.edu.cn/simple
+RUN pip3 install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+RUN pip3 install redis pandas scipy openpyxl -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 COPY . .
 
 # Install the package in development mode
-RUN pip install -e .
+RUN pip3 install -e .
 
 # Create temporary directory for code execution
 RUN mkdir -p /tmp/code_execution && \
@@ -45,4 +45,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
 
 # Command to run FastAPI server
 # CMD ["python3", "run_python_code/fastapi_server.py"]
-CMD ["uvicorn", "run_python_code.fastapi_server:app", "--host", "0.0.0.0", "--port", "8083", "--workers", "4"]
+CMD ["python3", "-m", "uvicorn", "run_python_code.fastapi_server:app", "--host", "0.0.0.0", "--port", "8083", "--workers", "4"]
