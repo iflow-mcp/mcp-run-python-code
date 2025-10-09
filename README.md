@@ -129,7 +129,7 @@ docker build -t fastapi-mcp-run-python-code -f Dockerfile.fastapi .
 run the container:
 
 ```bash
-docker run -p 8083:8083 -it fastapi-mcp-run-python-code
+sudo docker run -d --name mcp-python-service -p 8083:8083 --restart unless-stopped mcp-run-python-code
 ```
 You can also use Docker Compose to run the MCP server along with other services. See [Docker Usage](https://github.com/shibing624/mcp-run-python-code/blob/main/docs/README-docker.md) for details.
 

@@ -33,7 +33,12 @@ docker run -it --rm mcp-run-python-code
 docker run -it --rm -v $(pwd)/code_execution:/tmp/code_execution mcp-run-python-code
 
 # Run in detached mode
-docker run -d --name mcp-run-python-server mcp-run-python-code
+# 后台运行并暴露端口
+sudo docker run -d \
+  --name mcp-python-service \
+  -p 8083:8083 \
+  --restart unless-stopped \
+  mcp-run-python-code
 ```
 
 ## Docker Configuration
