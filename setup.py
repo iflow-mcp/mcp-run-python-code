@@ -18,7 +18,7 @@ if os.path.exists('README.md'):
         readme = f.read()
 
 setup(
-    name='mcp-run-python-code',
+    name='iflow-mcp_mcp-run-python-code',
     version=__version__,
     description='mcp-run-python-code: MCP server for running Python code, installing packages, and executing Python files.',
     long_description=readme,
@@ -29,7 +29,7 @@ setup(
     license='Apache License 2.0',
     zip_safe=False,
     python_requires='>=3.10',
-    entry_points={"console_scripts": ["mcp-run-python-code=run_python_code.__main__:main"]},
+    entry_points={"console_scripts": ["iflow-mcp_mcp-run-python-code=run_python_code.__main__:main"]},
     classifiers=[
         'Intended Audience :: Developers',
         'Operating System :: OS Independent',

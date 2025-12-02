@@ -6,7 +6,7 @@ CLI entry point for the MCP Weather Server.
 """
 from loguru import logger
 import sys
-from run_python_code.mcp_server import run_mcp_server
+from .mcp_server import run_mcp_server
 
 
 def main():
